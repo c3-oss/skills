@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Validate the syntax of every ```mermaid fenced block in the given markdown
-// files (or all tracked *.md when no args) with mermaid v11's parser under a
+// files (or all tracked *.md when no args) with the Mermaid parser under a
 // jsdom DOM shim. Browser-free: no Chromium, no mmdc. Exits 1 on any error.
 
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { JSDOM } from "jsdom";
 
-// mermaid v11 reads window/document/DOMParser at import and during parse, so the
+// Mermaid reads window/document/DOMParser at import and during parse, so the
 // shim must exist before the dynamic import below.
 const dom = new JSDOM("<!DOCTYPE html><html><body></body></html>", { pretendToBeVisual: true });
 globalThis.window = dom.window;
