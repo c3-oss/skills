@@ -1,6 +1,13 @@
-# C3 Skills
+# `skills`
 
-Agent skills for Claude Code.
+[![CI][ci-shield]][ci-url]
+
+> installable workflows for Claude Code
+
+Use the Codex CLI from Claude Code for implementation, review and validation.
+
+[ci-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/skills/ci.yml?label=ci&logo=github&style=flat-square
+[ci-url]: https://github.com/c3-oss/skills/actions/workflows/ci.yml
 
 ## Install
 
@@ -26,4 +33,9 @@ Or add the Claude Code plugin marketplace:
 
 ## License
 
-CC0-1.0. Dedicated to the public domain.
+Dedicated to the public domain under [CC0 1.0](LICENSE).
+
+[![License][cc-shield]][cc-url]
+
+[cc-shield]: .github/assets/cc-0.svg
+[cc-url]: https://creativecommons.org/publicdomain/zero/1.0/
