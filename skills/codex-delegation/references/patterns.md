@@ -11,7 +11,7 @@ implementation lanes.
 run_lane() {
   d="$1"
   timeout 2700 env CODEX_HOME="$HOME/.codex" codex exec --skip-git-repo-check \
-    -C "$d" -s danger-full-access -m gpt-5.6-sol \
+    -C "$d" -s danger-full-access \
     -c model_reasoning_effort="high" -c service_tier="fast" \
     --json -o "$d/out.json" --output-schema "$RUN/schema.json" \
     - < "$d/prompt.md" > "$d/events.jsonl" 2>&1
@@ -62,7 +62,7 @@ and journaled results, while GPT performs the analysis.
 ```text
 Claude Workflow
   └─ agent(model: "haiku", schema: OUT) × N lanes
-       └─ Bash: codex exec ...  # GPT-5.6-sol performs the analysis
+       └─ Bash: codex exec ...  # Codex performs the analysis
 ```
 
 Give the executor numbered mechanical steps:
@@ -189,7 +189,6 @@ Send correction work back to the implementation thread:
 
 ```sh
 CODEX_HOME="<original-home>" codex exec resume <implementation-thread-id> \
-  -m gpt-5.6-sol \
   -c model_reasoning_effort="xhigh" \
   -c sandbox_mode="danger-full-access" \
   --json \

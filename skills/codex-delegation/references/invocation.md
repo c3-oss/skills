@@ -16,7 +16,6 @@ resolved value.
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}" codex exec \
   -C <working-directory> \
   -s <read-only|danger-full-access> \
-  -m gpt-5.6-sol \
   -c model_reasoning_effort="<high|xhigh>" \
   -c service_tier="fast" \
   --json \
@@ -36,7 +35,7 @@ Use one isolated working directory and one complete artifact set per lane.
 | `-C <working-directory>` | Sets the agent's working directory. Give every writing lane its own Git worktree. |
 | `-s read-only` | Constrains evidence-only validators that need no writes. Verify it with a real shell-command smoke because nested `bwrap` can fail. |
 | `-s danger-full-access` | Enables `.git` writes for implementation and correction. It also supports reviewers that need shell, `gh`, npm, Node, or independent research; confine read-only behavior through the prompt contract. |
-| `-m gpt-5.6-sol` | Selects the GPT model used in the field guides. |
+| `-m MODEL` | Optional. Overrides the configured model for a run. |
 | `-c model_reasoning_effort="high"` | Fits review, judgment, mass triage, and ambiguous deep-dives. |
 | `-c model_reasoning_effort="xhigh"` | Fits implementation, correction, adversarial validation, and independent technical review. |
 | `-c service_tier="fast"` | Enables the fast tier through configuration. Use it for mechanical breadth and time-sensitive review. Omit this config for the default tier when deeper lane analysis warrants roughly 3–6× more time. |
@@ -125,7 +124,6 @@ Resume with a prompt file:
 
 ```sh
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}" codex exec resume <thread_id> \
-  -m gpt-5.6-sol \
   -c model_reasoning_effort="xhigh" \
   -c sandbox_mode="danger-full-access" \
   --json \

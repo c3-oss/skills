@@ -1,6 +1,6 @@
 ---
 name: codex-delegation
-description: This skill applies when delegating implementation, code review, adversarial validation, or mass triage to a GPT model through the Codex CLI (`codex exec`). It also applies when orchestrating a fan-out of external agent processes, seeking a decorrelated second-model opinion, or fixing and iterating on a prior Codex thread.
+description: Use the Codex CLI (`codex exec`) to delegate implementation, independent code review, adversarial validation, or bulk triage. Use for parallel Codex runs and for resuming a thread to address findings.
 ---
 
 # Codex Delegation
@@ -47,7 +47,6 @@ Use this command shape:
 CODEX_HOME="${CODEX_HOME:-$HOME/.codex}" codex exec \
   -C <working-directory> \
   -s <read-only|danger-full-access> \
-  -m gpt-5.6-sol \
   -c model_reasoning_effort="<high|xhigh>" \
   -c service_tier="fast" \
   --json \
@@ -61,7 +60,7 @@ CODEX_HOME="${CODEX_HOME:-$HOME/.codex}" codex exec \
 | `CODEX_HOME` | Select the account, config, sessions, and usage limits explicitly, using the resolved value (user choice, then environment, then `$HOME/.codex`). |
 | `-C` | Set the lane's working directory. |
 | `-s` | Select `read-only` for observation or `danger-full-access` for commits and self-investigation. |
-| `-m` | Select `gpt-5.6-sol`. |
+| `-m` | Optional. Use the configured model unless the task calls for a specific available model. |
 | `model_reasoning_effort` | Use `high` for broad mechanical work and review; use `xhigh` for implementation, correction, and adversarial work. |
 | `service_tier` | Use `"fast"` for mechanical breadth; omit it for deeper default-tier analysis. |
 | `--json` | Emit the JSONL event stream. |
