@@ -91,6 +91,23 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: devbox run -- pre-commit run --hook-stage pre-push --all-files
 
+  test-skills:
+    name: Test skill scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint shell scripts
+        run: shellcheck skills/*/scripts/*.sh tests/*.sh
+
+      - name: Run tests
+        run: for test in tests/*.test.sh; do "$test" || exit 1; done
+
   validate-plugin:
     name: Validate plugin structure
     runs-on: ubuntu-latest
