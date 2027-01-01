@@ -10,6 +10,6 @@
   "devDependencies": {
     "jsdom": "31.0.1",
     "markdownlint-cli2": "0.24.2",
-    "mermaid": "12.4.0"
+    "mermaid": "13.0.0"
   }
 }
